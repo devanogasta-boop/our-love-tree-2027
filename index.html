@@ -109,12 +109,6 @@ padding:clamp(22px,5vw,45px);
 box-shadow:0 0 55px #d9a85a1c;
 }
 
-.treeemoji{
-font-size:100px;
-filter:drop-shadow(0 0 20px #e8b66b);
-animation:sway 5s infinite;
-}
-
 .btn{
 border:1px solid var(--gold);
 border-radius:40px;
@@ -384,11 +378,17 @@ width:88%;
 
 <body>
 
+<audio id="bgMusic" loop preload="auto">
+<source src="Photograph.mp3.mpeg" type="audio/mpeg">
+</audio>
+
 <!-- OPENING -->
 <section class="page active" id="opening">
 <div class="wrap panel">
 <div class="eyebrow">A little something for you</div>
+
 <h1 class="script">Our Love Tree<br>2027 ♡</h1>
+
 <div class="small">A LITTLE TREE, GROWING WITH OUR STORY</div>
 
 <p><b>For Jendral ♡</b><br>
@@ -396,7 +396,7 @@ I made something little for you. It's a collection of memories we've shared, wis
 
 <p>Maybe our story isn't perfect, but there's still so much I'd love to grow with you.</p>
 
-<button class="btn" onclick="go('intro')">Let's Begin, Jendral ♡</button>
+<button class="btn" onclick="beginStory()">Let's Begin, Jendral ♡</button>
 </div>
 </section>
 
@@ -409,6 +409,7 @@ I made something little for you. It's a collection of memories we've shared, wis
 <p>Every leaf holds a little piece of us. The pink ones carry memories, the golden ones hold my wishes, and the rose-gold ones carry things I still dream of.</p>
 
 <div class="cards">
+
 <div class="type">
 <span class="heart pink">♥</span>
 <h3>Memories</h3>
@@ -426,9 +427,11 @@ I made something little for you. It's a collection of memories we've shared, wis
 <h3>Desires</h3>
 <p>Things I still dream of.</p>
 </div>
+
 </div>
 
 <p>Take your time, Jendral. Click each leaf and discover what's written inside.</p>
+
 <button class="btn" onclick="go('treepage')">Now, let's grow our tree ♡</button>
 </div>
 </section>
@@ -436,10 +439,12 @@ I made something little for you. It's a collection of memories we've shared, wis
 <!-- TREE -->
 <section class="page" id="treepage">
 <div class="wrap">
+
 <div class="eyebrow">Thirty little pieces of us</div>
 <h2 class="script">The Love Tree</h2>
 
 <div class="treebox">
+
 <div class="topline">
 <span>✧ CLICK A LEAF TO OPEN ✧</span>
 <span id="counter">0 / 30 opened</span>
@@ -455,6 +460,7 @@ I made something little for you. It's a collection of memories we've shared, wis
 <span class="gold">♥ Wishes (10)</span>
 <span class="rose">♥ Desires (10)</span>
 </div>
+
 </div>
 
 <button class="btn" onclick="go('gallery')">Our photos →</button>
@@ -464,42 +470,76 @@ I made something little for you. It's a collection of memories we've shared, wis
 <!-- NOTE POPUP -->
 <div class="modal" id="modal" onclick="if(event.target===this)closeNote()">
 <div class="paper">
+
 <button class="close" onclick="closeNote()">×</button>
+
 <div id="micon" style="font-size:40px">♥</div>
 <h3 id="mtitle"></h3>
 <p id="mtext"></p>
+
 <button class="btn" style="background:#68263a;color:white" onclick="closeNote()">Keep this in my heart ♡</button>
+
 </div>
 </div>
 
 <!-- GALLERY -->
 <section class="page" id="gallery">
 <div class="wrap">
+
 <div class="eyebrow">Memories in pictures</div>
 <h2 class="script">Our Little Gallery</h2>
+
 <p>A few moments I want to keep close.</p>
 
 <div class="gallery">
-<div class="photo"><img src="photo1.jpg" alt="Our memory 1"><span>One of my favorite moments ♡</span></div>
-<div class="photo"><img src="photo2.jpg" alt="Our memory 2"><span>A little piece of us.</span></div>
-<div class="photo"><img src="photo3.jpg" alt="Our memory 3"><span>Thank you for being here.</span></div>
-<div class="photo"><img src="photo4.jpg" alt="Our memory 4"><span>Another memory to keep.</span></div>
-<div class="photo"><img src="photo5.jpg" alt="Our memory 5"><span>Us, in our own little way.</span></div>
-<div class="photo"><img src="photo6.jpg" alt="Our memory 6"><span>More chapters, please.</span></div>
+
+<div class="photo">
+<img src="1.jpeg" alt="Our memory 1">
+<span>One of my favorite moments ♡</span>
+</div>
+
+<div class="photo">
+<img src="2.jpeg" alt="Our memory 2">
+<span>A little piece of us.</span>
+</div>
+
+<div class="photo">
+<img src="3.jpeg" alt="Our memory 3">
+<span>Thank you for being here.</span>
+</div>
+
+<div class="photo">
+<img src="4.jpeg" alt="Our memory 4">
+<span>Another memory to keep.</span>
+</div>
+
+<div class="photo">
+<img src="5.jpeg" alt="Our memory 5">
+<span>Us, in our own little way.</span>
+</div>
+
+<div class="photo">
+<img src="6.jpeg" alt="Our memory 6">
+<span>More chapters, please.</span>
+</div>
+
 </div>
 
 <button class="btn" onclick="go('treepage')">← Back to tree</button>
 <button class="btn" onclick="go('letter')">A letter for you →</button>
+
 </div>
 </section>
 
 <!-- LETTER -->
 <section class="page" id="letter">
 <div class="wrap">
+
 <div class="eyebrow">A few words from my heart</div>
 <h2 class="script">A Letter for Jendral</h2>
 
 <div class="letter">
+
 <h2 class="script">Dear Jendral, ♡</h2>
 
 <p>Another year has passed, and somehow, you're still part of my story. I don't know exactly what the future will bring, but I hope we can keep learning, understanding, and growing together.</p>
@@ -511,9 +551,11 @@ I made something little for you. It's a collection of memories we've shared, wis
 <p>Here's to another chapter of us. I hope we keep finding reasons to choose kindness, patience, and each other.</p>
 
 <p style="text-align:right;font:32px 'Great Vibes'">Your person, ♡</p>
+
 </div>
 
 <button class="btn" onclick="go('final')">One last thing…</button>
+
 </div>
 </section>
 
@@ -611,8 +653,8 @@ const notes=[
 
 const leafImages={
 pink:'pink%20daun.png',
-gold:'yellow%20daun.png',
-rose:'red%20daun.png'
+gold:'pink%20daun.png',
+rose:'pink%20daun.png'
 };
 
 const palette={
@@ -623,16 +665,26 @@ rose:'#e7a0a7'
 
 let opened=new Set();
 
+function beginStory(){
+const music=document.getElementById('bgMusic');
+music.volume=0.65;
+
+music.play().catch(error=>{
+console.log('Music playback needs another tap.');
+});
+
+go('intro');
+}
+
 notes.forEach((n,i)=>{
 let b=document.createElement('button');
 b.className='leaf';
 
 let img=document.createElement('img');
 img.src=leafImages[n[1]];
-img.alt=n[0]+' leaf';
+img.alt='Pink glowing leaf';
 
 b.appendChild(img);
-
 b.style.animationDelay=-(i%6)*.4+'s';
 b.onclick=()=>openNote(i,b);
 
@@ -649,6 +701,7 @@ document.getElementById('counter').textContent=
 opened.size+' / 30 opened';
 
 document.getElementById('micon').style.color=palette[n[1]];
+document.getElementById('micon').textContent='♥';
 document.getElementById('mtitle').textContent=n[2];
 document.getElementById('mtext').textContent=n[3];
 
